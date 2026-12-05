@@ -1,56 +1,49 @@
 
-import Image from 'next/image';
+"use client";
 
-import tecnologias from '@/app/data/tecnologias.json';
+import { useState } from "react";
+
+import tecnologias from "@/app/data/tecnologias.json";
+import TecnologiaCard from "@/app/components/TecnologiaCard";
+import TecnologiaDetailsCard from "@/app/components/TecnologiaDetailsCard";
 
 export default function Tecnologias() {
 
     const listaTecnologias = JSON.parse(JSON.stringify(tecnologias));
 
+    const [tecnologiaSelecionada, setTecnologiaSelecionada] = useState<any>(null);
+
     return (
         <main className="min-h-screen bg-gray-100 p-8">
 
-            <h2 className="text-3xl font-bold text-center mb-8">
+            <h2 className="text-3xl font-bold text-center mb-8 text-gray-900">
                 Tecnologias Exploradas
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {tecnologiaSelecionada === null ? (
 
-                {listaTecnologias.map((tecnologia: any, i: number) => {
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                    return (
+                    {listaTecnologias.map((tecnologia: any, i: number) => (
 
-                        <div
+                        <TecnologiaCard
                             key={i}
-                            className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center"
-                        >
+                            tecnologia={tecnologia}
+                            onClick={() => setTecnologiaSelecionada(tecnologia)}
+                        />
 
-                            <Image
-                                src={'/tecnologias/' + tecnologia.image}
-                                alt={tecnologia.title}
-                                width={100}
-                                height={100}
-                            />
+                    ))}
 
-                            <h3 className="text-xl font-bold mt-4">
-                                {tecnologia.title}
-                            </h3>
+                </div>
 
-                            <p className="text-gray-600 mt-2">
-                                {tecnologia.description}
-                            </p>
+            ) : (
 
-                            <p className="text-yellow-500 font-bold mt-4">
-                                Rating: {tecnologia.rating}/5
-                            </p>
+                <TecnologiaDetailsCard
+                    tecnologia={tecnologiaSelecionada}
+                    fechar={() => setTecnologiaSelecionada(null)}
+                />
 
-                        </div>
-
-                    );
-
-                })}
-
-            </div>
+            )}
 
         </main>
     );
