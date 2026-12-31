@@ -33,6 +33,7 @@ return (
             <Link href="/tecnologias">Tecnologias</Link>
             <Link href="/contador">Contador</Link>
             <Link href="/input">Input</Link>
+            <Link href="/produtos">Produtos</Link>
           </nav>
         </header>
         
